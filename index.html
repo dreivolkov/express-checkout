@@ -487,8 +487,8 @@
 
     <!-- View toggle -->
     <div class="view-switcher">
-      <button class="switch-btn active" data-view="paywall">Variant 1</button>
-      <button class="switch-btn" data-view="express">Variant 2</button>
+      <button class="switch-btn active" data-view="paywall">In-App Paywall</button>
+      <button class="switch-btn" data-view="express">Express Checkout</button>
     </div>
 
     <!-- ===================== VIEW A: In-app paywall ===================== -->
@@ -668,6 +668,12 @@
         monthly: { priceId: "pri_01m6pfmwkc14h8w0427mvdptky" },
       };
 
+      // Prefilled customer info for this demo (Paddle requires an email whenever an address is passed)
+      const CUSTOMER_INFO = {
+        email: "demo@bevel.health",
+        address: { countryCode: "US", postalCode: "94306" },
+      };
+
       Paddle.Environment.set("sandbox");
       Paddle.Initialize({ token: PADDLE_TOKEN });
 
@@ -708,12 +714,12 @@
       // Pre-load the express checkout so it's ready the moment the CTA is tapped
       Paddle.Checkout.open({
         items: [{ priceId: PRICES[activePlan].priceId, quantity: 1 }],
-        discountId: "dsc_01m7nnw2wejj54x92vsb8wrsn8",
+        customer: CUSTOMER_INFO,
         settings: {
           displayMode: "inline",
           theme: "light",
           variant: "express",
-          showNonExpressPaymentMethods: true,
+          showNonExpressPaymentMethods: false,
           frameTarget: "paywall-checkout-container",
           frameInitialHeight: "90",
           frameStyle: "width: 100%; min-width: 312px; background-color: transparent; border: none;",
@@ -735,13 +741,12 @@
         if (expressOpened) return;
         Paddle.Checkout.open({
           items: [{ priceId: PRICES.yearly.priceId, quantity: 1 }],
-          discountId: "dsc_01m7nnw2wejj54x92vsb8wrsn8",
+          customer: CUSTOMER_INFO,
           settings: {
             displayMode: "inline",
             theme: "light",
             variant: "express",
             frameTarget: "express-checkout-container",
-            showNonExpressPaymentMethods: true,
             frameInitialHeight: "150",
             frameStyle: "width: 100%; min-width: 312px; background-color: transparent; border: none;",
             showAddDiscounts: false,
@@ -754,7 +759,7 @@
       // Live subtotal / tax / total for the price breakdown card
       Paddle.PricePreview({
         items: [{ priceId: PRICES.yearly.priceId, quantity: 1 }],
-        address: { countryCode: "US" },
+        address: CUSTOMER_INFO.address,
       })
         .then((result) => {
           const item = result.data.details.lineItems[0];
