@@ -70,14 +70,11 @@ function updateSummary() {
   submitError.hidden = true;
 }
 
+// Only email, postal code and country code are mandatory; everything else is optional.
 function isB2bFormValid() {
   if (mode !== "b2b") return true;
   return Boolean(
-    document.getElementById("biz-name").value.trim() &&
-      document.getElementById("biz-email").value.trim() &&
-      document.getElementById("addr-line").value.trim() &&
-      document.getElementById("addr-city").value.trim() &&
-      document.getElementById("addr-region").value.trim() &&
+    document.getElementById("biz-email").value.trim() &&
       document.getElementById("addr-postal").value.trim() &&
       document.getElementById("addr-country").value.trim().length === 2
   );
@@ -132,16 +129,25 @@ submitBtn.addEventListener("click", async () => {
         }`,
       });
     } else {
+      const bizName = document.getElementById("biz-name").value.trim();
+      const email = document.getElementById("biz-email").value.trim();
+      const firstLine = document.getElementById("addr-line").value.trim();
+      const city = document.getElementById("addr-city").value.trim();
+      const region = document.getElementById("addr-region").value.trim();
+
       const payload = {
         items,
-        customer: { email: document.getElementById("biz-email").value.trim(), name: document.getElementById("biz-name").value.trim() },
-        business: { name: document.getElementById("biz-name").value.trim() },
+        // Paddle requires a name on the customer, and a first line + region on the
+        // address, for manual-collection (invoice) transactions — fall back to
+        // placeholders for those since this form only requires email/postal/country.
+        customer: { email, name: bizName || email },
+        business: bizName ? { name: bizName } : undefined,
         address: {
-          firstLine: document.getElementById("addr-line").value.trim(),
-          city: document.getElementById("addr-city").value.trim(),
-          region: document.getElementById("addr-region").value.trim(),
-          postalCode: document.getElementById("addr-postal").value.trim(),
           countryCode: document.getElementById("addr-country").value.trim().toUpperCase(),
+          postalCode: document.getElementById("addr-postal").value.trim(),
+          firstLine: firstLine || "N/A",
+          region: region || "N/A",
+          city: city || undefined,
         },
         purchaseOrderNumber: document.getElementById("po-number").value.trim() || undefined,
       };

@@ -89,11 +89,17 @@
         <div id="b2b-form" hidden>
           <h2>Billing details</h2>
           <div class="form-grid">
+            <label class="full"><span>Billing contact email <span class="req">*</span></span>
+              <input id="biz-email" type="email" placeholder="billing@acme.com" required />
+            </label>
+            <label><span>Postal code <span class="req">*</span></span>
+              <input id="addr-postal" type="text" placeholder="78701" required />
+            </label>
+            <label><span>Country code <span class="req">*</span></span>
+              <input id="addr-country" type="text" placeholder="US" maxlength="2" pattern="[A-Za-z]{2}" title="2-letter country code" style="text-transform: uppercase" required />
+            </label>
             <label class="full">Company name
               <input id="biz-name" type="text" placeholder="Acme Corp" />
-            </label>
-            <label class="full">Billing contact email
-              <input id="biz-email" type="email" placeholder="billing@acme.com" />
             </label>
             <label class="full">Address line
               <input id="addr-line" type="text" placeholder="123 Main St" />
@@ -104,13 +110,7 @@
             <label>State / Region
               <input id="addr-region" type="text" placeholder="TX" />
             </label>
-            <label>Postal code
-              <input id="addr-postal" type="text" placeholder="78701" />
-            </label>
-            <label>Country code
-              <input id="addr-country" type="text" placeholder="US" maxlength="2" style="text-transform: uppercase" />
-            </label>
-            <label class="full">PO number (optional)
+            <label class="full">PO number
               <input id="po-number" type="text" placeholder="PO-10492" />
             </label>
           </div>

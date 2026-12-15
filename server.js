@@ -142,11 +142,11 @@ app.post("/api/invoice", async (req, res) => {
     const { customer, business, address, purchaseOrderNumber } = req.body || {};
     const items = sanitizeItems(req.body?.items);
 
+    // Email, postal code and country code are the only mandatory fields —
+    // everything else (name, business, street/city/region, PO number) is optional.
     if (!customer?.email) throw new ApiError(400, "A billing contact email is required.");
     if (!address?.countryCode) throw new ApiError(400, "A billing address country is required.");
-    if (!address?.firstLine || !address?.city || !address?.postalCode || !address?.region) {
-      throw new ApiError(400, "A complete billing address is required for invoicing.");
-    }
+    if (!address?.postalCode) throw new ApiError(400, "A billing address postal code is required.");
 
     // Find or create the customer by email.
     let customerId;
@@ -154,21 +154,25 @@ app.post("/api/invoice", async (req, res) => {
     if (Array.isArray(existing) && existing.length > 0) {
       customerId = existing[0].id;
     } else {
+      // Paddle requires a name on the customer entity for manual-collection
+      // (invoice) transactions, so fall back to the email if none was given.
       const created = await paddleFetch(`/customers`, {
         method: "POST",
-        body: JSON.stringify({ email: customer.email, name: customer.name || undefined }),
+        body: JSON.stringify({ email: customer.email, name: customer.name || customer.email }),
       });
       customerId = created.id;
     }
 
+    // Paddle requires first_line and region on the address for manual-collection
+    // (invoice) transactions, so fall back to a placeholder if either is missing.
     const createdAddress = await paddleFetch(`/customers/${customerId}/addresses`, {
       method: "POST",
       body: JSON.stringify({
         country_code: address.countryCode,
         postal_code: address.postalCode,
-        region: address.region,
-        city: address.city,
-        first_line: address.firstLine,
+        region: address.region || "N/A",
+        city: address.city || undefined,
+        first_line: address.firstLine || "N/A",
       }),
     });
 
