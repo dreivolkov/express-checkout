@@ -100,26 +100,44 @@ function openSelfServeCheckout(customer) {
   checkoutOpened = true;
 }
 
+const statusSpinner = document.getElementById("status-spinner");
+const statusRetry = document.getElementById("status-retry");
+let pendingTransactionId = null;
+
 async function handleCheckoutCompleted(data) {
+  pendingTransactionId = data.transaction_id;
+  await trySetupSubscription();
+}
+
+statusRetry.addEventListener("click", trySetupSubscription);
+
+async function trySetupSubscription() {
+  statusRetry.hidden = true;
+  statusSpinner.hidden = false;
   showStatus("Setting up your subscription…");
   try {
-    const transactionId = data.transaction_id;
-    const subscriptionId = await resolveSubscriptionId(transactionId);
+    const subscriptionId = await resolveSubscriptionId(pendingTransactionId);
     window.location.href = `tracker.html?mode=selfserve&subscriptionId=${encodeURIComponent(subscriptionId)}`;
   } catch (err) {
     console.error(err);
-    statusText.textContent = "Something went wrong setting up your subscription. Please refresh and try again.";
+    statusSpinner.hidden = true;
+    statusText.textContent =
+      "This is taking longer than expected to set up. Paddle sandbox transactions can occasionally take a bit to link a subscription — try again in a moment.";
+    statusRetry.hidden = false;
   }
 }
 
-async function resolveSubscriptionId(transactionId, attempts = 12) {
+// The transaction's subscription_id isn't always linked immediately after
+// checkout.completed fires — Paddle sandbox can lag a few seconds — so a
+// 404/missing subscriptionId just means "not ready yet," not a failure.
+async function resolveSubscriptionId(transactionId, attempts = 25, intervalMs = 2000) {
   for (let i = 0; i < attempts; i++) {
     const res = await fetch(`/api/transactions/${transactionId}`);
     if (res.ok) {
       const data = await res.json();
       if (data.subscriptionId) return data.subscriptionId;
     }
-    await new Promise((r) => setTimeout(r, 1200));
+    await new Promise((r) => setTimeout(r, intervalMs));
   }
   throw new Error("Timed out waiting for the subscription to be created.");
 }
