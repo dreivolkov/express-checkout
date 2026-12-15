@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaBackup — End of Month Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="assets/novabackup-logo.png" alt="NovaBACKUP" />
+      </a>
+      <span class="env-badge">Sandbox Demo</span>
+    </header>
+
+    <section class="tracker-hero">
+      <p class="eyebrow">Usage for this billing period</p>
+      <h1>End of Month Tracker</h1>
+      <div class="mode-badge" id="mode-badge" hidden></div>
+    </section>
+
+    <main class="tracker-main">
+      <div class="panel" id="usage-panel">
+        <h2>Usage this month</h2>
+
+        <div class="usage-card" data-key="server">
+          <div class="usage-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--nb-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="3" width="16" height="7" rx="1.5" />
+              <rect x="4" y="14" width="16" height="7" rx="1.5" />
+              <circle cx="8" cy="6.5" r="0.6" fill="var(--nb-blue)" />
+              <circle cx="8" cy="17.5" r="0.6" fill="var(--nb-blue)" />
+            </svg>
+          </div>
+          <div class="usage-info">
+            <h3>Server Usage</h3>
+            <p>$35.00 / server / month</p>
+          </div>
+          <div class="qty-control">
+            <button class="qty-btn" type="button" data-action="dec">−</button>
+            <input class="qty-input" type="number" min="0" step="1" value="0" inputmode="numeric" />
+            <button class="qty-btn" type="button" data-action="inc">+</button>
+          </div>
+          <div class="line-total">$0.00</div>
+        </div>
+
+        <div class="usage-card" data-key="pc">
+          <div class="usage-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--nb-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="12" rx="1.5" />
+              <path d="M8 20h8M12 16v4" />
+            </svg>
+          </div>
+          <div class="usage-info">
+            <h3>PC Usage</h3>
+            <p>$4.00 / PC / month</p>
+          </div>
+          <div class="qty-control">
+            <button class="qty-btn" type="button" data-action="dec">−</button>
+            <input class="qty-input" type="number" min="0" step="1" value="0" inputmode="numeric" />
+            <button class="qty-btn" type="button" data-action="inc">+</button>
+          </div>
+          <div class="line-total">$0.00</div>
+        </div>
+
+        <div class="usage-card" data-key="storage">
+          <div class="usage-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--nb-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z" />
+              <path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7" />
+              <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+            </svg>
+          </div>
+          <div class="usage-info">
+            <h3>Cloud Storage</h3>
+            <p>$0.10 / GB / month</p>
+          </div>
+          <div class="qty-control">
+            <button class="qty-btn" type="button" data-action="dec">−</button>
+            <input class="qty-input" type="number" min="0" step="1" value="0" inputmode="numeric" />
+            <button class="qty-btn" type="button" data-action="inc">+</button>
+          </div>
+          <div class="line-total">$0.00</div>
+        </div>
+
+        <div id="b2b-form" hidden>
+          <h2>Billing details</h2>
+          <div class="form-grid">
+            <label class="full">Company name
+              <input id="biz-name" type="text" placeholder="Acme Corp" />
+            </label>
+            <label class="full">Billing contact email
+              <input id="biz-email" type="email" placeholder="billing@acme.com" />
+            </label>
+            <label class="full">Address line
+              <input id="addr-line" type="text" placeholder="123 Main St" />
+            </label>
+            <label>City
+              <input id="addr-city" type="text" placeholder="Austin" />
+            </label>
+            <label>State / Region
+              <input id="addr-region" type="text" placeholder="TX" />
+            </label>
+            <label>Postal code
+              <input id="addr-postal" type="text" placeholder="78701" />
+            </label>
+            <label>Country code
+              <input id="addr-country" type="text" placeholder="US" maxlength="2" style="text-transform: uppercase" />
+            </label>
+            <label class="full">PO number (optional)
+              <input id="po-number" type="text" placeholder="PO-10492" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel summary-panel">
+        <h2>Summary</h2>
+        <div class="summary-row"><span id="row-server">Server usage</span><span id="sum-server">$0.00</span></div>
+        <div class="summary-row"><span id="row-pc">PC usage</span><span id="sum-pc">$0.00</span></div>
+        <div class="summary-row"><span id="row-storage">Cloud storage</span><span id="sum-storage">$0.00</span></div>
+        <div class="summary-row total"><span>Subtotal</span><span id="sum-total">$0.00</span></div>
+        <p class="summary-note">Tax is calculated by Paddle at charge/invoice time.</p>
+
+        <button class="cta-btn" id="submit-btn" disabled>Enter usage to continue</button>
+        <p class="error-text" id="submit-error" hidden></p>
+
+        <div class="result-panel" id="result-panel" hidden>
+          <div class="result-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+          </div>
+          <h3 id="result-title">Done</h3>
+          <p id="result-body"></p>
+          <a id="result-link" class="invoice-link" href="#" target="_blank" rel="noopener" hidden>View invoice →</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="tracker.js"></script>
+  </body>
+</html>

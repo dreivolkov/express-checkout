@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaBackup — End of Month Billing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="assets/novabackup-logo.png" alt="NovaBACKUP" />
+      </a>
+      <span class="env-badge">Sandbox Demo</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">End of Month Billing</p>
+        <h1>Choose how you'd like to get billed</h1>
+      </div>
+    </section>
+
+    <main class="choice-section">
+      <div class="choice-grid" id="choice-grid">
+        <button class="choice-card white" id="choice-selfserve" type="button">
+          <div class="choice-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--nb-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2.5" />
+              <path d="M2 10h20" />
+              <path d="M6 15h4" />
+            </svg>
+          </div>
+          <h2>Self-Serve</h2>
+          <p>
+            Add a payment method now. We'll track your Server, PC, and Cloud Storage usage all
+            month and charge your card automatically when the month closes.
+          </p>
+          <span class="choice-cta">Start Self-Serve Checkout →</span>
+        </button>
+
+        <button class="choice-card blue" id="choice-b2b" type="button">
+          <div class="choice-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" />
+              <path d="M14 3v5h5" />
+              <path d="M8.5 13h7M8.5 16.5h5" />
+            </svg>
+          </div>
+          <h2>B2B Invoice</h2>
+          <p>
+            Skip the checkout. Review your organization's usage and we'll issue a manual invoice to
+            your billing contact, payable on Net 14 terms.
+          </p>
+          <span class="choice-cta" style="color: #fff">Go to Usage Tracker →</span>
+        </button>
+      </div>
+
+      <div class="panel selfserve-panel" id="selfserve-panel" hidden>
+        <button class="back-link" id="selfserve-back" type="button">← Back to options</button>
+        <h2>Checkout details</h2>
+        <div class="form-grid">
+          <label class="full">Email
+            <input id="ss-email" type="email" placeholder="you@company.com" />
+          </label>
+          <label>Country code
+            <input id="ss-country" type="text" placeholder="US" maxlength="2" style="text-transform: uppercase" />
+          </label>
+          <label>Postal code
+            <input id="ss-postal" type="text" placeholder="94306" />
+          </label>
+        </div>
+        <div id="selfserve-checkout-container" class="checkout-embed-container selfserve-checkout-container"></div>
+      </div>
+    </main>
+
+    <div class="status-overlay" id="status-overlay" hidden>
+      <div class="status-box">
+        <div class="spinner"></div>
+        <p id="status-text">Setting up your subscription…</p>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
