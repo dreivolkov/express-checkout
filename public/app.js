@@ -15,6 +15,8 @@ const statusOverlay = document.getElementById("status-overlay");
 const statusText = document.getElementById("status-text");
 const choiceGrid = document.getElementById("choice-grid");
 const selfservePanel = document.getElementById("selfserve-panel");
+const selfserveFormStep = document.getElementById("selfserve-form-step");
+const selfserveCheckoutStep = document.getElementById("selfserve-checkout-step");
 const emailInput = document.getElementById("ss-email");
 const countryInput = document.getElementById("ss-country");
 const postalInput = document.getElementById("ss-postal");
@@ -31,7 +33,6 @@ function showStatus(text) {
 document.getElementById("choice-selfserve").addEventListener("click", () => {
   choiceGrid.hidden = true;
   selfservePanel.hidden = false;
-  openSelfServeCheckout();
 });
 
 document.getElementById("selfserve-back").addEventListener("click", () => {
@@ -43,43 +44,28 @@ document.getElementById("choice-b2b").addEventListener("click", () => {
   window.location.href = "tracker.html?mode=b2b";
 });
 
-let checkoutOpened = false;
+document.getElementById("selfserve-continue").addEventListener("click", () => {
+  const customer = buildCustomerPayload();
+  if (!customer) return;
+  selfserveFormStep.hidden = true;
+  selfserveCheckoutStep.hidden = false;
+  openSelfServeCheckout(customer);
+});
 
-function openSelfServeCheckout() {
-  if (checkoutOpened) return;
-  Paddle.Checkout.open({
-    items: [{ priceId: SUBSCRIPTION_PRICE_ID, quantity: 1 }],
-    settings: {
-      displayMode: "inline",
-      theme: "light",
-      frameTarget: "selfserve-checkout-container",
-      frameInitialHeight: "450",
-      frameStyle: "width: 100%; min-width: 300px; background-color: transparent; border: none;",
-    },
-  });
-  checkoutOpened = true;
-}
+// Email, country code and postal code are mandatory; everything else is optional.
+function buildCustomerPayload() {
+  for (const el of [emailInput, countryInput, postalInput]) {
+    if (!el.checkValidity()) {
+      el.reportValidity();
+      return null;
+    }
+  }
 
-// Push the email/country/postal fields into the already-open inline checkout
-// as the user fills them in, so tax and payment options reflect them live.
-const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-let updateTimer = null;
-
-function scheduleCheckoutUpdate() {
-  clearTimeout(updateTimer);
-  updateTimer = setTimeout(pushCheckoutDetails, 500);
-}
-
-function pushCheckoutDetails() {
-  if (!checkoutOpened) return;
   const email = emailInput.value.trim();
   const countryCode = countryInput.value.trim().toUpperCase();
   const postalCode = postalInput.value.trim();
-
-  // Email, country and postal code are mandatory — nothing is pushed until all three are valid.
-  if (!isValidEmail(email) || countryCode.length !== 2 || !postalCode) return;
-
   const address = { countryCode, postalCode };
+
   const city = cityInput.value.trim();
   const region = stateInput.value.trim();
   const firstLine = streetInput.value.trim();
@@ -93,12 +79,26 @@ function pushCheckoutDetails() {
     customer.business = { name: companyName };
   }
 
-  Paddle.Checkout.updateCheckout({ customer });
+  return customer;
 }
 
-[emailInput, countryInput, postalInput, companyInput, streetInput, cityInput, stateInput].forEach((el) =>
-  el.addEventListener("input", scheduleCheckoutUpdate)
-);
+let checkoutOpened = false;
+
+function openSelfServeCheckout(customer) {
+  if (checkoutOpened) return;
+  Paddle.Checkout.open({
+    items: [{ priceId: SUBSCRIPTION_PRICE_ID, quantity: 1 }],
+    customer,
+    settings: {
+      displayMode: "inline",
+      theme: "light",
+      frameTarget: "selfserve-checkout-container",
+      frameInitialHeight: "450",
+      frameStyle: "width: 100%; min-width: 300px; background-color: transparent; border: none;",
+    },
+  });
+  checkoutOpened = true;
+}
 
 async function handleCheckoutCompleted(data) {
   showStatus("Setting up your subscription…");

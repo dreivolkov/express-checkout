@@ -61,40 +61,48 @@
 
       <div class="panel selfserve-panel" id="selfserve-panel" hidden>
         <button class="back-link" id="selfserve-back" type="button">← Back to options</button>
-        <h2>Checkout details</h2>
-        <div class="form-grid">
-          <label class="full"><span>Email <span class="req">*</span></span>
-            <input id="ss-email" type="email" placeholder="you@company.com" required />
-          </label>
-          <label><span>Country code <span class="req">*</span></span>
-            <input id="ss-country" type="text" placeholder="US" maxlength="2" style="text-transform: uppercase" required />
-          </label>
-          <label><span>Postal code <span class="req">*</span></span>
-            <input id="ss-postal" type="text" placeholder="94306" required />
-          </label>
-          <label class="full">Company name
-            <input id="ss-company" type="text" placeholder="Acme Inc." />
-          </label>
-          <label>First name
-            <input id="ss-first-name" type="text" placeholder="Jo" />
-          </label>
-          <label>Last name
-            <input id="ss-last-name" type="text" placeholder="Dupont" />
-          </label>
-          <label class="full">Street address
-            <input id="ss-street" type="text" placeholder="123 Main St" />
-          </label>
-          <label>City
-            <input id="ss-city" type="text" placeholder="Austin" />
-          </label>
-          <label>State
-            <input id="ss-state" type="text" placeholder="TX" />
-          </label>
-          <label class="full">Phone
-            <input id="ss-phone" type="tel" placeholder="+1 555 555 5555" />
-          </label>
+
+        <div id="selfserve-form-step">
+          <h2>Checkout details</h2>
+          <div class="form-grid">
+            <label class="full"><span>Email <span class="req">*</span></span>
+              <input id="ss-email" type="email" placeholder="you@company.com" required />
+            </label>
+            <label><span>Country code <span class="req">*</span></span>
+              <input id="ss-country" type="text" placeholder="US" maxlength="2" pattern="[A-Za-z]{2}" title="2-letter country code" style="text-transform: uppercase" required />
+            </label>
+            <label><span>Postal code <span class="req">*</span></span>
+              <input id="ss-postal" type="text" placeholder="94306" required />
+            </label>
+            <label class="full">Company name
+              <input id="ss-company" type="text" placeholder="Acme Inc." />
+            </label>
+            <label>First name
+              <input id="ss-first-name" type="text" placeholder="Jo" />
+            </label>
+            <label>Last name
+              <input id="ss-last-name" type="text" placeholder="Dupont" />
+            </label>
+            <label class="full">Street address
+              <input id="ss-street" type="text" placeholder="123 Main St" />
+            </label>
+            <label>City
+              <input id="ss-city" type="text" placeholder="Austin" />
+            </label>
+            <label>State
+              <input id="ss-state" type="text" placeholder="TX" />
+            </label>
+            <label class="full">Phone
+              <input id="ss-phone" type="tel" placeholder="+1 555 555 5555" />
+            </label>
+          </div>
+          <button class="cta-btn" id="selfserve-continue" type="button" style="margin-top: 20px">Continue →</button>
         </div>
-        <div id="selfserve-checkout-container" class="checkout-embed-container selfserve-checkout-container"></div>
+
+        <div id="selfserve-checkout-step" hidden>
+          <h2>Payment</h2>
+          <div id="selfserve-checkout-container" class="checkout-embed-container selfserve-checkout-container"></div>
+        </div>
       </div>
     </main>
 
