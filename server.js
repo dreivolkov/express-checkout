@@ -234,11 +234,17 @@ function respondError(res, err) {
   }
 }
 
-app.listen(PORT, () => {
-  console.log(`NovaBackup end-of-month demo running at http://localhost:${PORT}`);
-  if (!PADDLE_API_KEY) {
-    console.warn(
-      "Warning: PADDLE_API_KEY is not set. Copy .env.example to .env and add a sandbox API key to enable live charges/invoices."
-    );
-  }
-});
+// On Vercel the app is invoked per-request as a serverless function instead
+// of listening on a port, so only bind a port when actually running locally.
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`NovaBackup end-of-month demo running at http://localhost:${PORT}`);
+    if (!PADDLE_API_KEY) {
+      console.warn(
+        "Warning: PADDLE_API_KEY is not set. Copy .env.example to .env and add a sandbox API key to enable live charges/invoices."
+      );
+    }
+  });
+}
+
+export default app;
