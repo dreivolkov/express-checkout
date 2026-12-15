@@ -18,6 +18,10 @@ const selfservePanel = document.getElementById("selfserve-panel");
 const emailInput = document.getElementById("ss-email");
 const countryInput = document.getElementById("ss-country");
 const postalInput = document.getElementById("ss-postal");
+const companyInput = document.getElementById("ss-company");
+const streetInput = document.getElementById("ss-street");
+const cityInput = document.getElementById("ss-city");
+const stateInput = document.getElementById("ss-state");
 
 function showStatus(text) {
   statusText.textContent = text;
@@ -72,20 +76,29 @@ function pushCheckoutDetails() {
   const countryCode = countryInput.value.trim().toUpperCase();
   const postalCode = postalInput.value.trim();
 
-  if (!isValidEmail(email) || countryCode.length !== 2) return;
+  // Email, country and postal code are mandatory — nothing is pushed until all three are valid.
+  if (!isValidEmail(email) || countryCode.length !== 2 || !postalCode) return;
 
-  Paddle.Checkout.updateCheckout({
-    customer: {
-      email,
-      address: {
-        countryCode,
-        postalCode: postalCode || undefined,
-      },
-    },
-  });
+  const address = { countryCode, postalCode };
+  const city = cityInput.value.trim();
+  const region = stateInput.value.trim();
+  const firstLine = streetInput.value.trim();
+  if (city) address.city = city;
+  if (region) address.region = region;
+  if (firstLine) address.firstLine = firstLine;
+
+  const customer = { email, address };
+  const companyName = companyInput.value.trim();
+  if (companyName && city && region && firstLine) {
+    customer.business = { name: companyName };
+  }
+
+  Paddle.Checkout.updateCheckout({ customer });
 }
 
-[emailInput, countryInput, postalInput].forEach((el) => el.addEventListener("input", scheduleCheckoutUpdate));
+[emailInput, countryInput, postalInput, companyInput, streetInput, cityInput, stateInput].forEach((el) =>
+  el.addEventListener("input", scheduleCheckoutUpdate)
+);
 
 async function handleCheckoutCompleted(data) {
   showStatus("Setting up your subscription…");

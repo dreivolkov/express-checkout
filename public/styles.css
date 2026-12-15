@@ -8,6 +8,7 @@
   --nb-border: #e3e8f0;
   --nb-green: #2fa86a;
   --nb-orange: #e8912c;
+  --nb-red: #d6455d;
   --radius-lg: 20px;
   --radius-pill: 999px;
   --shadow-card: 0 20px 50px rgba(15, 42, 92, 0.12);
@@ -469,6 +470,10 @@ a {
 
 .form-grid label.full {
   grid-column: 1 / -1;
+}
+
+.form-grid label .req {
+  color: var(--nb-red);
 }
 
 .form-grid input {
